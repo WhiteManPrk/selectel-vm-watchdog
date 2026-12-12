@@ -1,0 +1,14 @@
+services:
+  watchdog:
+    image: whitemanprk/selectel-vm-watchdog:latest
+    build: .
+    container_name: selectel-vm-watchdog
+    env_file: .env
+    restart: unless-stopped
+    volumes:
+      - ./logs:/app/logs
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
